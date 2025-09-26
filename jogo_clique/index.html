@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo de Reflexo DOM</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .tela {
+            width: 100%;
+            height: 300px;
+            background-color: gray;
+            margin: 20px 0;
+            border-radius: 10px;
+            transition: background-color 0.3s;
+        }
+        .controles {
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .placar {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        .jogador {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .vencedor {
+            font-size: 24px;
+            margin: 20px 0;
+            height: 30px;
+        }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Jogo de Reflexo</h1>
+<div class="tela" id="telaJogo"></div>
+<div class="controles">
+<button id="botaoIniciar">Iniciar Jogo</button>
+<button id="botaoJogador1" disabled>Jogador 1</button>
+<button id="botaoJogador2" disabled>Jogador 2</button>
+</div>
+<div class="vencedor" id="mensagemVencedor"></div>
+<div class="placar">
+<div class="jogador">Jogador 1: <span id="pontuacao1">0</span></div>
+<div class="jogador">Jogador 2: <span id="pontuacao2">0</span></div>
+</div>
+</div>
+ 
+    <script>
+        const telaJogo = document.getElementById('telaJogo');
+        const botaoIniciar = document.getElementById('botaoIniciar');
+        const botaoJogador1 = document.getElementById('botaoJogador1');
+        const botaoJogador2 = document.getElementById('botaoJogador2');
+        const mensagemVencedor = document.getElementById('mensagemVencedor');
+        const pontuacao1Elemento = document.getElementById('pontuacao1');
+        const pontuacao2Elemento = document.getElementById('pontuacao2');
+        let pontuacao1 = 0;
+        let pontuacao2 = 0;
+        let jogoIniciado = false;
+        let idTempo;
+        botaoIniciar.addEventListener('click', iniciarJogo);
+        botaoJogador1.addEventListener('click', () => cliqueJogador(1));
+        botaoJogador2.addEventListener('click', () => cliqueJogador(2));
+        function iniciarJogo() {
+            if (jogoIniciado) return;
+            jogoIniciado = true;
+            botaoIniciar.disabled = true;
+            botaoJogador1.disabled = true;
+            botaoJogador2.disabled = true;
+            mensagemVencedor.textContent = '';
+            telaJogo.style.backgroundColor = 'gray';
+            const tempoAleatorio = Math.random() * 3000 + 2000;
+            idTempo = setTimeout(() => {
+                telaJogo.style.backgroundColor = 'green';
+                botaoJogador1.disabled = false;
+                botaoJogador2.disabled = false;
+            }, tempoAleatorio);
+        }
+        function cliqueJogador(jogador) {
+            if (!jogoIniciado || telaJogo.style.backgroundColor !== 'green') return;
+            clearTimeout(idTempo);
+            jogoIniciado = false;
+            botaoJogador1.disabled = true;
+            botaoJogador2.disabled = true;
+            botaoIniciar.disabled = false;
+            if (jogador === 1) {
+                pontuacao1++;
+                pontuacao1Elemento.textContent = pontuacao1;
+                mensagemVencedor.textContent = 'Jogador 1 venceu!';
+            } else {
+                pontuacao2++;
+                pontuacao2Elemento.textContent = pontuacao2;
+                mensagemVencedor.textContent = 'Jogador 2 venceu!';
+            }
+        }
+</script>
+</body>
+</html>
